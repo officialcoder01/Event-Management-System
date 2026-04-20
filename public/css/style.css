@@ -1,0 +1,109 @@
+:root {
+  --navy-primary: #0a192f;
+  --navy-secondary: #112240;
+  --navy-accent: #233554;
+  --text-light: #ccd6f6;
+  --text-muted: #8892b0;
+  --highlight: #64ffda; /* Teal accent to pop against navy */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+}
+
+.navy-text {
+  color: var(--navy-primary) !important;
+}
+
+/* Navigation */
+.navbar.navy-bg {
+  background-color: var(--navy-primary);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  letter-spacing: 1px;
+}
+
+/* Buttons */
+.btn-navy {
+  background-color: var(--navy-primary);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-navy:hover, .btn-navy:focus {
+  background-color: var(--navy-secondary);
+  color: var(--highlight);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(10, 25, 47, 0.3);
+}
+
+.btn-outline-navy {
+  border-color: var(--navy-primary);
+  color: var(--navy-primary);
+  transition: all 0.3s ease;
+}
+
+.btn-outline-navy:hover {
+  background-color: var(--navy-primary);
+  color: white;
+}
+
+/* Cards */
+.event-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.event-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.placeholder-img {
+  height: 200px;
+}
+
+.event-details-img {
+  height: 400px;
+  object-fit: cover;
+}
+
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Utilities */
+.navy-bg {
+  background-color: var(--navy-primary) !important;
+}
+
+/* Forms */
+.form-control:focus {
+  border-color: var(--navy-primary);
+  box-shadow: 0 0 0 0.25rem rgba(10, 25, 47, 0.25);
+}
+
+/* Layout */
+.main-content {
+  min-height: calc(100vh - 200px); /* Adjust based on header/footer size */
+}

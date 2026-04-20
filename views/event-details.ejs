@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+<div class="row mt-4">
+  <div class="col-lg-8">
+    <div class="card shadow border-0 mb-4">
+      <% if (event.image_url) { %>
+        <img src="<%= event.image_url %>" class="card-img-top event-details-img" alt="<%= event.title %>">
+      <% } else { %>
+        <div class="card-img-top event-details-img placeholder-img d-flex align-items-center justify-content-center navy-bg text-white">
+          <span class="fs-1">📅 Tech Event</span>
+        </div>
+      <% } %>
+      <div class="card-body p-5">
+        <h1 class="fw-bold navy-text mb-3"><%= event.title %></h1>
+        
+        <div class="d-flex flex-wrap gap-4 mb-4 text-muted border-bottom pb-4">
+          <div>
+            <strong class="d-block text-dark">Date & Time</strong>
+            <%= new Date(event.date).toLocaleString() %>
+          </div>
+          <div>
+            <strong class="d-block text-dark">Location</strong>
+            <%= event.location %>
+          </div>
+          <div>
+            <strong class="d-block text-dark">Organizer</strong>
+            <%= event.organizer || 'Unknown' %>
+          </div>
+          <div>
+            <strong class="d-block text-dark">Attendees</strong>
+            <%= attendeesCount %> registered
+          </div>
+        </div>
+
+        <h4 class="fw-bold mb-3">About This Event</h4>
+        <div class="event-description">
+          <%= event.description.replace(/\n/g, '<br>') %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow border-0 position-sticky" style="top: 2rem;">
+      <div class="card-body p-4 text-center">
+        <h4 class="fw-bold mb-4">Registration</h4>
+        
+        <% if (user) { %>
+          <% if (isRegistered) { %>
+            <div class="alert alert-success border-0 py-3">
+              <i class="bi bi-check-circle-fill fs-4 d-block mb-2"></i>
+              <strong>You are registered!</strong><br>
+              We look forward to seeing you there.
+            </div>
+          <% } else { %>
+            <form action="/events/<%= event.id %>/register" method="POST">
+              <button type="submit" class="btn btn-navy btn-lg w-100 py-3 fw-bold">Register Now</button>
+            </form>
+          <% } %>
+        <% } else { %>
+          <div class="alert alert-info border-0">
+            Please login or register to attend this event.
+          </div>
+          <div class="d-grid gap-2">
+            <a href="/login" class="btn btn-navy">Login</a>
+            <a href="/register" class="btn btn-outline-navy">Register</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

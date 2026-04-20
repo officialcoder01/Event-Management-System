@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow border-0 mt-4">
+      <div class="card-header navy-bg text-white py-3">
+        <h4 class="mb-0">Create New Tech Event</h4>
+      </div>
+      <div class="card-body p-4">
+        <form action="/events" method="POST">
+          <div class="mb-3">
+            <label for="title" class="form-label fw-bold">Event Title</label>
+            <input type="text" class="form-control" id="title" name="title" required placeholder="e.g., AI Summit 2026">
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="date" class="form-label fw-bold">Date & Time</label>
+              <input type="datetime-local" class="form-control" id="date" name="date" required>
+            </div>
+            <div class="col-md-6">
+              <label for="location" class="form-label fw-bold">Location</label>
+              <input type="text" class="form-control" id="location" name="location" required placeholder="e.g., Virtual or SF Moscone Center">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="image_url" class="form-label fw-bold">Image URL (Optional)</label>
+            <input type="url" class="form-control" id="image_url" name="image_url" placeholder="https://example.com/image.jpg">
+          </div>
+
+          <div class="mb-4">
+            <label for="description" class="form-label fw-bold">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="5" required placeholder="Describe the event..."></textarea>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="/events" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-navy">Create Event</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

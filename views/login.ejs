@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow border-0 mt-5">
+      <div class="card-header navy-bg text-white text-center py-3">
+        <h4 class="mb-0">Login to TechEvents</h4>
+      </div>
+      <div class="card-body p-4">
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+        <form action="/login" method="POST">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" name="username" required>
+          </div>
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+          </div>
+          <button type="submit" class="btn btn-navy w-100 py-2">Login</button>
+        </form>
+        <div class="mt-3 text-center">
+          <p>Don't have an account? <a href="/register" class="navy-text fw-bold">Register here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
